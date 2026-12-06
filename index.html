@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="FixMate — an AI IT support assistant that runs entirely in your browser. Describe a computer problem in plain language and get ranked, step-by-step fixes."
+  />
+  <title>FixMate — AI IT Support Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>FixMate</h1>
+      <p class="tagline">
+        Describe a computer problem in plain language. Get ranked, step-by-step fixes.
+      </p>
+      <p class="status" id="model-status" data-state="loading">
+        Loading AI model…
+      </p>
+    </header>
+
+    <section class="ask" aria-label="Describe your problem">
+      <form id="ask-form">
+        <label for="problem-input">What is wrong with your computer?</label>
+        <textarea
+          id="problem-input"
+          rows="3"
+          placeholder="Example: my Wi-Fi keeps disconnecting every few minutes"
+          disabled
+        ></textarea>
+        <button id="ask-btn" type="submit" disabled>Get fixes</button>
+      </form>
+
+      <div class="chips" id="chips" aria-label="Common problems">
+        <span class="chips-label">Common problems:</span>
+        <button type="button" data-query="wifi keeps disconnecting">Wi-Fi keeps disconnecting</button>
+        <button type="button" data-query="printer won't print">Printer won't print</button>
+        <button type="button" data-query="laptop is very slow">Laptop is very slow</button>
+        <button type="button" data-query="no sound from speakers">No sound</button>
+        <button type="button" data-query="forgot my email password">Forgot password</button>
+        <button type="button" data-query="screen is black but computer is on">Black screen</button>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite">
+      <h2 id="results-heading">How it works</h2>
+      <p>
+        FixMate uses a real neural network — a small language model that runs
+        entirely in your browser — to understand what your problem means, then
+        matches it against a library of step-by-step troubleshooting guides.
+        The closest matches are ranked by similarity, so you see the most
+        relevant fix first.
+      </p>
+      <p>
+        If nothing matches confidently enough, FixMate says so plainly instead
+        of guessing.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>
+        No account, no API key — the AI model runs in your browser; your words
+        never leave this device.
+      </p>
+      <p class="attribution">
+        AI: Xenova/all-MiniLM-L6-v2 embeddings via
+        <a href="https://github.com/xenova/transformers.js">@xenova/transformers</a>.
+        FixMate is a retrieval assistant over a fixed knowledge base — it is
+        not a general chatbot.
+      </p>
+    </footer>
+  </main>
+
+  <script src="kb.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
