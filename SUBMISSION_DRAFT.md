@@ -44,11 +44,11 @@ HTML, CSS, vanilla JavaScript, Transformers.js, Xenova/all-MiniLM-L6-v2.
 
 ## Demo link
 
-[TODO — paste the GitHub Pages URL after Pages is enabled]
+https://aguse22e.github.io/fixmate/
 
 ## Repository
 
-[TODO — paste the public GitHub repo URL]
+https://github.com/aguse22e/fixmate
 
 ## Video
 
